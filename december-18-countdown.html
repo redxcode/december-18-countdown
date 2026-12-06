@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December 18 — The Countdown</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#351014 0%,#18090c 38%,#080607 78%);color:#eee7e5;font-family:Georgia,serif;text-align:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(transparent 30%,#000 110%)}
+main{position:relative;z-index:1;width:min(850px,100%);padding:65px 18px 48px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:5px;color:#c18c8c}
+h1{font-size:clamp(52px,11vw,100px);font-weight:normal;line-height:.94;letter-spacing:3px;color:#e8dede;text-shadow:0 0 18px #a11b27,0 0 50px #8c0718;margin:32px 0 18px;animation:flicker 6s infinite}
+.red{color:#a91d2b}
+.subtitle{font:11px Arial,sans-serif;letter-spacing:4px;color:#ad9999}
+.line{width:65px;height:1px;background:#9c2732;margin:35px auto}
+.warning{font:10px Arial,sans-serif;letter-spacing:4px;color:#a92c38;animation:pulse 2s infinite}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:35px auto;max-width:650px}
+.unit{border:1px solid #57252b;background:#100a0b;padding:22px 5px 17px;box-shadow:0 0 24px #640b1822}
+.number{font-size:clamp(35px,8vw,65px);color:#f2e8e7;text-shadow:0 0 16px #a31a2b;font-variant-numeric:tabular-nums}
+.label{font:9px Arial,sans-serif;letter-spacing:3px;color:#b17d81;margin-top:9px}
+.bottom{font-style:italic;font-size:15px;color:#a99494;letter-spacing:1px}
+footer{font:9px Arial,sans-serif;letter-spacing:3px;color:#60464a;margin-top:65px}
+@keyframes flicker{0%,94%,96%,98%,100%{opacity:1}95%,97%{opacity:.78}}
+@keyframes pulse{50%{text-shadow:0 0 25px #d02035}}
+@media(max-width:420px){.timer{gap:5px}.unit{padding:16px 2px}.label{letter-spacing:1px;font-size:8px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">SOMETHING IS COMING</div>
+  <h1>DECEMBER<br><span class="red">18TH.</span></h1>
+  <div class="subtitle">THE DATE IS SET. THE CLOCK IS TICKING.</div>
+  <div class="line"></div>
+  <div class="warning" id="warning">⚠ THE COUNTDOWN HAS BEGUN ⚠</div>
+  <section class="timer" aria-label="Countdown">
+    <div class="unit"><div class="number" id="days">00</div><div class="label">DAYS</div></div>
+    <div class="unit"><div class="number" id="hours">00</div><div class="label">HOURS</div></div>
+    <div class="unit"><div class="number" id="minutes">00</div><div class="label">MINUTES</div></div>
+    <div class="unit"><div class="number" id="seconds">00</div><div class="label">SECONDS</div></div>
+  </section>
+  <div class="line"></div>
+  <div class="bottom" id="message">Every second brings it closer.</div>
+  <footer>THERE IS NO TURNING BACK · 12.18.26</footer>
+</main>
+<script>
+const target = new Date(2026, 11, 18, 0, 0, 0).getTime();
+const pad = n => String(n).padStart(2, "0");
+function updateCountdown() {
+  const diff = target - Date.now();
+  if (diff <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => document.getElementById(id).textContent = "00");
+    document.getElementById("message").textContent = "THE DAY HAS ARRIVED.";
+    document.getElementById("warning").textContent = "⚠ IT IS TIME ⚠";
+    return;
+  }
+  document.getElementById("days").textContent = Math.floor(diff / 86400000);
+  document.getElementById("hours").textContent = pad(Math.floor(diff % 86400000 / 3600000));
+  document.getElementById("minutes").textContent = pad(Math.floor(diff % 3600000 / 60000));
+  document.getElementById("seconds").textContent = pad(Math.floor(diff % 60000 / 1000));
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
